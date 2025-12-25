@@ -1,0 +1,217 @@
+################################################################################
+# 0. Rejestracja nowego użytkownika
+################################################################################
+
+POST http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "login": "nowyuser",
+  "fullName": "Nowy Uzytkownik",
+  "birthday": "2000-01-01",
+  "email": "nowyuser@example.com",
+  "password": "tajnehaslo"
+}
+
+###
+
+################################################################################
+# 1. Kategorie
+################################################################################
+
+###Lista wszystkich kategorii jako ADMIN
+
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+
+###
+
+###Lista wszystkich kategorii jako USER1
+
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes
+Authorization: Basic dXNlcjE6dXNlcg==
+Accept: application/json
+
+###
+
+###Dodanie nowej kategorii jako ADMIN
+
+POST http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "PokojTrzyosobowy",
+  "capacity": 3,
+  "pricePerNight": 450.00
+}
+
+###
+
+###Próba dodania kategorii jako USER1
+
+POST http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes
+Authorization: Basic dXNlcjE6dXNlcg==
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "PokojVIPUsera",
+  "capacity": 2,
+  "pricePerNight": 999.99
+}
+
+###
+
+###Usunięcie kategorii "PokojTrzyosobowy" jako ADMIN
+
+DELETE http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/PokojTrzyosobowy
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+
+###
+
+###Próba usunięcia kategorii jako USER1
+
+DELETE http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament
+Authorization: Basic dXNlcjE6dXNlcg==
+Accept: application/json
+
+###
+
+################################################################################
+# 2. Rezerwacje
+################################################################################
+
+###Utworzenie rezerwacji przez USER1 dla Apartament
+
+POST http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations
+Authorization: Basic dXNlcjE6dXNlcg==
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "RES-103",
+  "checkIn": "2025-12-01",
+  "checkOut": "2025-12-05",
+  "status": "NEW",
+  "totalPrice": 1800.00
+}
+
+###
+
+################################################################################
+# 3. Pobieranie rezerwacji
+################################################################################
+
+###Lista rezerwacji Apartament jako ADMIN
+
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+
+###
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Pokoj%20jednoosobowy/reservations
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+###
+
+###Lista rezerwacji Pokoj jednoosobowy jako USER1
+
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Pokoj%20jednoosobowy/reservations
+Authorization: Basic dXNlcjE6dXNlcg==
+Accept: application/json
+
+
+###
+
+###Pobranie RES-102 jako ADMIN
+
+GET http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations/RES-102
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+
+###
+
+################################################################################
+# 4. Edycja rezerwacji
+################################################################################
+
+###Edycja własnej rezerwacji przez USER1
+
+PUT http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-101
+Authorization: Basic dXNlcjE6dXNlcg==
+Content-Type: application/json
+Accept: application/json
+
+{
+  "checkIn": "2025-12-02",
+  "checkOut": "2025-12-06",
+  "status": "CONFIRMED",
+  "totalPrice": 2000.00
+}
+
+###
+
+###Próba edycji cudzej rezerwacji (RES-102) przez USER1
+
+PUT http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations/RES-102
+Authorization: Basic dXNlcjE6dXNlcg==
+Content-Type: application/json
+Accept: application/json
+
+{
+  "checkIn": "2025-11-20",
+  "checkOut": "2025-11-21",
+  "status": "CANCELLED",
+  "totalPrice": 0.00
+}
+
+###
+
+###Edycja rezerwacji RES-101 przez ADMIN
+
+PUT http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-101
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+Accept: application/json
+
+{
+  "checkIn": "2025-11-02",
+  "checkOut": "2025-11-04",
+  "status": "CONFIRMED",
+  "totalPrice": 420.00
+}
+
+###
+
+################################################################################
+# 5. Usuwanie rezerwacji
+################################################################################
+
+###Usunięcie własnej rezerwacji przez USER1
+
+DELETE http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-101
+Authorization: Basic dXNlcjE6dXNlcg==
+Accept: application/json
+
+###
+
+###Próba usunięcia cudzego elementu (RES-102) przez USER1
+
+DELETE http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations/RES-102
+Authorization: Basic dXNlcjE6dXNlcg==
+Accept: application/json
+
+###
+
+###Usunięcie rezerwacji RES-102 przez ADMIN
+
+DELETE http://localhost:9090/SystemHotel-1.0-SNAPSHOT/rest/roomtypes/Apartament/reservations/RES-102
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json
+
+###

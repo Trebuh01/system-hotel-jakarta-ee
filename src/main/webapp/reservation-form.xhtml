@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">
+        #{reservationFormView.editMode ? msg['reservation.form.title.edit'] : msg['reservation.form.title.add']}
+    </ui:define>
+
+    <ui:define name="content">
+        <h2>
+            #{reservationFormView.editMode ? msg['reservation.form.title.edit'] : msg['reservation.form.title.add']}
+        </h2>
+
+        <h:messages globalOnly="true" layout="list" style="color:red"/>
+
+        <h:form id="reservationForm">
+
+            <h:inputHidden value="#{reservationFormView.reservation.version}"/>
+
+            <h:panelGrid columns="2" columnClasses="label,value" styleClass="form-grid">
+
+                <h:outputLabel for="code" value="#{msg['reservation.form.code']}"/>
+                <h:inputText id="code"
+                             value="#{reservationFormView.reservation.code}"
+                             disabled="#{reservationFormView.editMode}"/>
+
+                <h:outputLabel for="roomType" value="#{msg['reservation.form.roomType']}"/>
+                <h:selectOneMenu id="roomType"
+                                 value="#{reservationFormView.reservation.roomType}"
+                                 converter="roomTypeConverter"
+                                 required="true">
+                    <f:selectItem itemLabel="#{msg['reservation.form.select.placeholder']}" itemValue="#{null}"/>
+                    <f:selectItems value="#{reservationFormView.allRoomTypes}"
+                                   var="rt"
+                                   itemValue="#{rt}"
+                                   itemLabel="#{rt.name}"/>
+                </h:selectOneMenu>
+
+                <h:outputLabel for="user" value="#{msg['reservation.form.user']}"/>
+                <h:selectOneMenu id="user"
+                                 value="#{reservationFormView.reservation.user}"
+                                 converter="userConverter"
+                                 required="true">
+                    <f:selectItem itemLabel="#{msg['reservation.form.select.placeholder']}" itemValue="#{null}"/>
+                    <f:selectItems value="#{reservationFormView.allUsers}"
+                                   var="u"
+                                   itemValue="#{u}"
+                                   itemLabel="#{u.fullName}"/>
+                </h:selectOneMenu>
+
+                <h:outputLabel for="checkIn" value="#{msg['reservation.form.from']}"/>
+                <h:inputText id="checkIn"
+                             value="#{reservationFormView.reservation.checkIn}"
+                             required="true">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <h:outputLabel for="checkOut" value="#{msg['reservation.form.to']}"/>
+                <h:inputText id="checkOut"
+                             value="#{reservationFormView.reservation.checkOut}"
+                             required="true">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <h:outputLabel for="status" value="#{msg['reservation.form.status']}"/>
+                <h:selectOneMenu id="status"
+                                 value="#{reservationFormView.reservation.status}"
+                                 required="true">
+                    <f:selectItems value="#{reservationFormView.allStatuses}"/>
+                </h:selectOneMenu>
+
+                <h:outputLabel for="price" value="#{msg['reservation.form.price']}"/>
+                <h:inputText id="price"
+                             value="#{reservationFormView.reservation.totalPrice}"
+                             required="true"/>
+
+                <h:outputLabel value="#{msg['reservation.form.version']}"/>
+                <h:outputText value="#{reservationFormView.reservation.version}"/>
+            </h:panelGrid>
+
+            <h:commandButton value="#{msg['reservation.form.save']}"
+                             action="#{reservationFormView.save()}"/>
+            <h:link outcome="roomtypes" value="#{msg['reservation.form.cancel']}" style="margin-left:10px;"/>
+
+        </h:form>
+
+        <h:panelGroup rendered="#{reservationFormView.optimisticLockFailed}">
+            <hr/>
+            <h3 style="color:red">
+                #{msg['reservation.form.optimisticLock.title']}
+            </h3>
+            <p>#{msg['reservation.form.optimisticLock.info']}</p>
+
+            <h4>#{msg['reservation.form.optimisticLock.dbState']}</h4>
+            <h:panelGrid columns="2" columnClasses="label,value">
+                <h:outputText value="#{msg['reservation.form.code']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.code}"/>
+
+                <h:outputText value="#{msg['reservation.form.version']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.version}"/>
+
+                <h:outputText value="#{msg['reservation.form.roomType']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.roomType.name}"/>
+
+                <h:outputText value="#{msg['reservation.form.user']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.user.fullName}"/>
+
+                <h:outputText value="#{msg['reservation.form.from']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.checkIn}"/>
+
+                <h:outputText value="#{msg['reservation.form.to']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.checkOut}"/>
+
+                <h:outputText value="#{msg['reservation.form.status']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.status}"/>
+
+                <h:outputText value="#{msg['reservation.form.price']}"/>
+                <h:outputText value="#{reservationFormView.dbReservation.totalPrice}"/>
+            </h:panelGrid>
+
+            <h4>#{msg['reservation.form.optimisticLock.userState']}</h4>
+            <h:panelGrid columns="2" columnClasses="label,value">
+                <h:outputText value="#{msg['reservation.form.code']}"/>
+                <h:outputText value="#{reservationFormView.reservation.code}"/>
+
+                <h:outputText value="#{msg['reservation.form.version']}"/>
+                <h:outputText value="#{reservationFormView.reservation.version}"/>
+
+                <h:outputText value="#{msg['reservation.form.roomType']}"/>
+                <h:outputText value="#{reservationFormView.reservation.roomType.name}"/>
+
+                <h:outputText value="#{msg['reservation.form.user']}"/>
+                <h:outputText value="#{reservationFormView.reservation.user.fullName}"/>
+
+                <h:outputText value="#{msg['reservation.form.from']}"/>
+                <h:outputText value="#{reservationFormView.reservation.checkIn}"/>
+
+                <h:outputText value="#{msg['reservation.form.to']}"/>
+                <h:outputText value="#{reservationFormView.reservation.checkOut}"/>
+
+                <h:outputText value="#{msg['reservation.form.status']}"/>
+                <h:outputText value="#{reservationFormView.reservation.status}"/>
+
+                <h:outputText value="#{msg['reservation.form.price']}"/>
+                <h:outputText value="#{reservationFormView.reservation.totalPrice}"/>
+            </h:panelGrid>
+        </h:panelGroup>
+
+    </ui:define>
+</ui:composition>

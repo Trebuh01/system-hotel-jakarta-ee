@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">#{msg['roomtypes.title']}</ui:define>
+
+    <ui:define name="content">
+        <h2>#{msg['roomtypes.title']}</h2>
+
+        <h:panelGroup rendered="#{not empty roomTypeListView.roomTypes}">
+            <h:form id="listForm">
+                <h:panelGroup id="roomTypeList">
+                    <h:dataTable value="#{roomTypeListView.roomTypes}" var="rt" border="1">
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtypes.name']}</f:facet>
+                            <h:link outcome="roomtype">
+                                <h:outputText value="#{rt.name}"/>
+                                <f:param name="name" value="#{rt.name}"/>
+                            </h:link>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtypes.capacity']}</f:facet>
+                            #{rt.capacity}
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtypes.price']}</f:facet>
+                            #{rt.pricePerNight}
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtypes.actions']}</f:facet>
+
+                            <h:commandLink value="#{msg['roomtypes.delete']}"
+                                           action="#{roomTypeListView.delete(rt.name)}"
+                                           rendered="#{securityView.admin}"
+                                           onclick="return confirm('#{msg['roomtype.detail.confirmDelete']}');">
+                                <f:ajax render="roomTypeList"/>
+                            </h:commandLink>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+            </h:form>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty roomTypeListView.roomTypes}">
+            <p>#{msg['roomtypes.empty']}</p>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">#{msg['roomtype.detail.title']}</ui:define>
+
+    <ui:define name="content">
+        <h2>#{msg['roomtype.detail.title']}</h2>
+
+        <h:panelGroup rendered="#{not empty roomTypeDetailView.roomType}">
+            <p><b>#{msg['roomtype.detail.name']} </b> #{roomTypeDetailView.roomType.name}</p>
+            <p><b>#{msg['roomtype.detail.capacity']} </b> #{roomTypeDetailView.roomType.capacity}</p>
+            <p><b>#{msg['roomtype.detail.price']} </b> #{roomTypeDetailView.roomType.pricePerNight}</p>
+
+            <h3>#{msg['roomtype.detail.reservationsHeader']}</h3>
+
+            <h:form id="resForm">
+                <!-- FRAGMENT DO ODSWIEŻANIA AJAXEM -->
+                <h:panelGroup id="reservationsList">
+                    <h:dataTable value="#{roomTypeDetailView.reservations}" var="r" border="1"
+                                 rendered="#{not empty roomTypeDetailView.reservations}">
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.code']}</f:facet>
+                            <h:link value="#{r.code}" outcome="reservation">
+                                <f:param name="code" value="#{r.code}"/>
+                            </h:link>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.user']}</f:facet>
+                            #{r.user.fullName}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.from']}</f:facet>
+                            #{r.checkIn}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.to']}</f:facet>
+                            #{r.checkOut}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.status']}</f:facet>
+                            #{r.status}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.actions']}</f:facet>
+
+                            <h:link outcome="reservation"
+                                    value="#{msg['roomtype.detail.action.view']}">
+                                <f:param name="code" value="#{r.code}"/>
+                            </h:link>
+                            ;
+                            <h:link outcome="reservation-form"
+                                    value="#{msg['roomtype.detail.action.edit']}">
+                                <f:param name="code" value="#{r.code}"/>
+                            </h:link>
+                            ;
+                            <h:commandLink value="#{msg['roomtype.detail.action.delete']}"
+                                           action="#{roomTypeDetailView.deleteReservation(r.code)}"
+                                           onclick="return confirm('#{msg['roomtype.detail.confirmDelete']}');">
+                                <f:ajax render="reservationsList"/>
+                            </h:commandLink>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['roomtype.detail.col.version']}</f:facet>
+                            #{r.version}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">#{msg['reservation.list.createdAt']}</f:facet>
+                            <h:outputText value="#{r.createdAt}">
+                                <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm"/>
+                            </h:outputText>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">#{msg['reservation.list.updatedAt']}</f:facet>
+                            <h:outputText value="#{r.updatedAt}">
+                                <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm"/>
+                            </h:outputText>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{empty roomTypeDetailView.reservations}">
+                    #{msg['roomtype.detail.noReservations']}
+                </h:panelGroup>
+            </h:form>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty roomTypeDetailView.roomType}">
+            <p>
+                #{msg['roomtype.detail.notFound']}
+                <h:link outcome="roomtypes" value="#{msg['roomtype.detail.backToListLink']}"/>
+            </p>
+        </h:panelGroup>
+
+        <p>
+            <h:link outcome="roomtypes" value="#{msg['roomtype.detail.backToList']}"/>
+        </p>
+    </ui:define>
+</ui:composition>

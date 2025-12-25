@@ -1,0 +1,141 @@
+###Pobierz wszystkich
+GET http://localhost:9090/SystemHotel/api/users
+Accept: application/json
+
+###Pobierz jednego
+GET http://localhost:9090/SystemHotel/api/users/b5296e0a-15d7-4660-bd30-6dd33881a107
+
+###Wgraj avatar
+POST http://localhost:9090/SystemHotel/api/avatars/b5296e0a-15d7-4660-bd30-6dd33881a107
+Content-Type: multipart/form-data; boundary=WebAppForm
+
+--WebAppForm
+Content-Disposition: form-data; name="file"; filename="avatar.jpg"
+Content-Type: image/png
+
+< ./avatars/avatar.jpg
+--WebAppForm--
+
+###Pobierz avatar
+GET http://localhost:9090/SystemHotel/api/avatars/b5296e0a-15d7-4660-bd30-6dd33881a107
+Accept: image/png
+
+###Usuń avatar
+DELETE http://localhost:9090/SystemHotel/api/avatars/b5296e0a-15d7-4660-bd30-6dd33881a107
+
+
+### ROOM TYPES (JAX-RS /rest/roomtypes)
+
+### [GET] Wszystkie kategorie
+GET http://localhost:9090/SystemHotel/rest/roomtypes
+Accept: application/json
+
+
+### [GET] Jedna kategoria po nazwie
+GET http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20dwuosobowy
+Accept: application/json
+
+
+### [POST] Dodaj nową kategorię
+POST http://localhost:9090/SystemHotel/rest/roomtypes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Studio",
+  "capacity": 3,
+  "pricePerNight": 450
+}
+
+### [PUT] Zmodyfikuj istniejącą kategorię
+PUT http://localhost:9090/SystemHotel/rest/roomtypes/Studio
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "IGNORED",
+  "capacity": 4,
+  "pricePerNight": 500
+}
+
+
+### [GET] po modyfikacji
+GET http://localhost:9090/SystemHotel/rest/roomtypes/Studio
+Accept: application/json
+
+
+### [DELETE] Usuń kategorie
+DELETE http://localhost:9090/SystemHotel/rest/roomtypes/Studio
+
+
+
+### Rezerwacje
+
+
+### [GET] Wszystkie rezerwacje dla pokoju
+GET http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20jednoosobowy/reservations
+Accept: application/json
+
+
+### [POST] Utwórz rezerwację
+POST http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20jednoosobowy/reservations
+Content-Type: application/json
+Accept: application/json
+
+{
+  "checkIn": "2025-12-20",
+  "checkOut": "2025-12-22",
+  "status": "NEW",
+  "totalPrice": 500
+}
+
+
+### [GET] Jedna rezerwacja
+GET http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-1762988410045
+Accept: application/json
+
+
+### [PUT] Zmodyfikuj rezerwację
+
+PUT http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-1762988410045
+Content-Type: application/json
+Accept: application/json
+
+{
+  "checkIn": "2025-12-21",
+  "checkOut": "2025-12-23",
+  "status": "CONFIRMED",
+  "totalPrice": 600
+}
+
+
+### [DELETE] Usuń rezerwację
+DELETE http://localhost:9090/SystemHotel/rest/roomtypes/Pokoj%20jednoosobowy/reservations/RES-1762986737559
+
+### Rejestracja nowego użytkownika
+POST http://localhost:9090/SystemHotel/rest/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "login": "newuser",
+  "fullName": "Nowy User",
+  "birthday": "2000-01-01",
+  "email": "newuser@example.com"
+}
+### uzytkownicy
+POST http://localhost:9090/SystemHotel/rest/users
+Content-Type: application/json
+
+{
+"login": "newuser",
+"fullName": "Nowy User",
+"birthday": "2000-01-01",
+"email": "newuser@example.com",
+"password": "secret"
+}
+### Lista typów pokoi jako admin
+
+GET http://localhost:9090/SystemHotel/rest/roomtypes
+Authorization: Basic YWRtaW46YWRtaW4=
+Accept: application/json

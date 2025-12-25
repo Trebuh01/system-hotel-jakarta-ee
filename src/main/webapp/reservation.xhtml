@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">#{msg['reservation.detail.title']}</ui:define>
+
+    <ui:define name="content">
+        <h2>#{msg['reservation.detail.title']}</h2>
+
+        <h:panelGroup rendered="#{not empty reservationDetailView.reservation}">
+            <p><b>#{msg['reservation.detail.code']} </b> #{reservationDetailView.reservation.code}</p>
+            <p><b>#{msg['reservation.detail.roomType']} </b> #{reservationDetailView.reservation.roomType.name}</p>
+            <p><b>#{msg['reservation.detail.user']} </b> #{reservationDetailView.reservation.user.fullName}</p>
+            <p><b>#{msg['reservation.detail.from']} </b> #{reservationDetailView.reservation.checkIn}</p>
+            <p><b>#{msg['reservation.detail.to']} </b> #{reservationDetailView.reservation.checkOut}</p>
+            <p><b>#{msg['reservation.detail.status']} </b> #{reservationDetailView.reservation.status}</p>
+            <p><b>#{msg['reservation.detail.price']} </b> #{reservationDetailView.reservation.totalPrice}</p>
+
+            <p>
+                <h:link outcome="roomtype">
+                    <h:outputText value="#{msg['reservation.detail.backToCategory']}"/>
+                    <f:param name="name" value="#{reservationDetailView.reservation.roomType.name}"/>
+                </h:link>
+            </p>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty reservationDetailView.reservation}">
+            <p>
+                #{msg['reservation.detail.notFound']}
+                <h:link outcome="roomtypes" value="#{msg['reservation.detail.backToListLink']}"/>
+            </p>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

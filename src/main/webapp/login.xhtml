@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>#{msg['login.pageTitle']}</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body class="layout">
+    <div class="topbar">
+        #{msg['login.pageTitle']}
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>#{msg['login.header']}</h2>
+
+            <form method="post" action="j_security_check">
+                <table>
+                    <tr>
+                        <td>#{msg['login.username']}</td>
+                        <td><input type="text" name="j_username"/></td>
+                    </tr>
+                    <tr>
+                        <td>#{msg['login.password']}</td>
+                        <td><input type="password" name="j_password"/></td>
+                    </tr>
+                </table>
+                <input type="submit" value="#{msg['login.submit']}"/>
+            </form>
+        </div>
+    </div>
+</h:body>
+</html>

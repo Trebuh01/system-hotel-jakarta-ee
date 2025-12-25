@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">#{msg['index.title']}</ui:define>
+
+    <ui:define name="content">
+        <h2>#{msg['index.header']}</h2>
+        <p>#{msg['index.description']}</p>
+        <p><h:link outcome="roomtypes" value="#{msg['index.roomsLink']}"/></p>
+        <p><h:link outcome="reservation-form" value="#{msg['index.addReservationLink']}"/></p>
+    </ui:define>
+</ui:composition>
